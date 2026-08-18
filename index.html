@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GURU NANAK DEV UNIVERSITY AMRITSAR PUNJAB | Student Hub</title>
+    <meta name="description" content="Student Hub Dashboard for Guru Nanak Dev University. Access admissions, results, courses, and student services.">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-title">GURU NANAK DEV UNIVERSITY AMRITSAR PUNJAB</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#notices">Notices</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#admission">Admissions</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#campus">Campus</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg" style="background-image: url('images/hero_campus.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in-up">GURU NANAK DEV UNIVERSITY AMRITSAR PUNJAB</h1>
+            <p class="fade-in-up delay-1">Empowering minds, shaping the future. Your gateway to excellence.</p>
+            
+            <div class="hero-search fade-in-up delay-2">
+                <input type="text" id="global-search" placeholder="Search for courses, notices, or services...">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="hero-buttons fade-in-up delay-3">
+                <a href="#admission" class="btn btn-primary">Admissions</a>
+                <a href="#results" class="btn btn-secondary">Results</a>
+                <a href="#notices" class="btn btn-outline">Notices</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Live Notices Section -->
+    <section id="notices" class="section notices-section">
+        <div class="container">
+            <h2 class="section-title">Live Notices & Updates</h2>
+            <div class="notices-container">
+                <div class="notice-marquee">
+                    <ul class="notice-list">
+                        <li><span class="badge badge-exam">Exams</span> Date sheet for Even Semester 2026 has been published.</li>
+                        <li><span class="badge badge-admission">Admissions</span> UG/PG Registration portals are now open for the 2026-27 session.</li>
+                        <li><span class="badge badge-event">Events</span> Annual Youth Festival to be held on May 15-18, 2026.</li>
+                        <li><span class="badge badge-exam">Exams</span> Re-evaluation results for B.Tech Semester 3 declared.</li>
+                        <li><span class="badge badge-admission">Admissions</span> Ph.D. Entrance Test scheduled for next month.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Courses & Departments Section -->
+    <section id="courses" class="section courses-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Courses & Departments</h2>
+            
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ug">Undergraduate (UG)</button>
+                <button class="filter-btn" data-filter="pg">Postgraduate (PG)</button>
+                <button class="filter-btn" data-filter="phd">Ph.D. / Research</button>
+            </div>
+
+            <div class="course-grid" id="course-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Admission Helper Tool -->
+    <section id="admission" class="section admission-section">
+        <div class="container">
+            <h2 class="section-title text-center">Admission Helper</h2>
+            <div class="admission-container">
+                <div class="admission-steps">
+                    <h3>How to Apply</h3>
+                    <ul class="steps-list">
+                        <li>
+                            <div class="step-number">1</div>
+                            <div class="step-text">Register Online & Create Profile</div>
+                        </li>
+                        <li>
+                            <div class="step-number">2</div>
+                            <div class="step-text">Fill Application Form & Upload Docs</div>
+                        </li>
+                        <li>
+                            <div class="step-number">3</div>
+                            <div class="step-text">Pay Application Fee</div>
+                        </li>
+                        <li>
+                            <div class="step-number">4</div>
+                            <div class="step-text">Check Merit List / Entrance Dates</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="eligibility-checker card">
+                    <h3>Eligibility Checker</h3>
+                    <p>Enter your 12th/Graduation percentage to see eligible courses.</p>
+                    <form id="eligibility-form">
+                        <div class="form-group">
+                            <label for="education-level">Current Qualification</label>
+                            <select id="education-level" required>
+                                <option value="12th">12th Standard</option>
+                                <option value="grad">Graduation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="marks-percentage">Percentage (%)</label>
+                            <input type="number" id="marks-percentage" min="0" max="100" placeholder="e.g. 75" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Check Eligibility</button>
+                    </form>
+                    <div id="eligibility-result" class="eligibility-result hidden">
+                        <!-- Output populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Results Checker -->
+    <section id="results" class="section results-section bg-blue text-white">
+        <div class="container">
+            <div class="results-wrapper">
+                <div class="results-info">
+                    <h2 class="section-title text-white">Check Your Results</h2>
+                    <p>Enter your roll number to access your latest semester results, SGPA, and subject-wise breakdown. The official gazette is also available for download in the student portal.</p>
+                </div>
+                <div class="results-form-card card text-dark">
+                    <form id="result-form">
+                        <div class="form-group">
+                            <label for="course-select">Select Course</label>
+                            <select id="course-select">
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="B.Sc">B.Sc</option>
+                                <option value="MBA">MBA</option>
+                                <option value="MCA">MCA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roll-number">Roll Number</label>
+                            <input type="text" id="roll-number" placeholder="Enter Roll No." required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Fetch Result</button>
+                    </form>
+                    
+                    <div id="result-output" class="result-output hidden">
+                        <div class="result-header">
+                            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                            <h4>Result Found</h4>
+                        </div>
+                        <div class="result-details">
+                            <p><strong>Name:</strong> <span id="res-name">Student Name</span></p>
+                            <p><strong>SGPA:</strong> <span id="res-sgpa" class="highlight-text">8.5</span></p>
+                            <p><strong>Status:</strong> <span class="status-pass">PASS</span></p>
+                        </div>
+                        <button class="btn btn-outline btn-sm w-100 mt-2">Download Marksheet</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Campus Highlights -->
+    <section id="campus" class="section campus-section">
+        <div class="container">
+            <h2 class="section-title">Campus Highlights</h2>
+            <div class="grid-3">
+                <div class="campus-card card">
+                    <div class="card-img" style="background-image: url('images/campus_library.png');"></div>
+                    <div class="card-body">
+                        <h3>Bhai Gurdas Library</h3>
+                        <p>State-of-the-art central library with over 5 lakh books, digital repositories, and quiet study zones open 24/7 during exams.</p>
+                    </div>
+                </div>
+                <div class="campus-card card">
+                    <div class="card-img" style="background-image: url('images/campus_labs.png');"></div>
+                    <div class="card-body">
+                        <h3>Advanced Laboratories</h3>
+                        <p>Well-equipped scientific, computing, and language labs fostering practical knowledge and cutting-edge research.</p>
+                    </div>
+                </div>
+                <div class="campus-card card">
+                    <div class="card-img" style="background-image: url('images/campus_sports.png');"></div>
+                    <div class="card-body">
+                        <h3>Sports Complex</h3>
+                        <p>World-class sports facilities including an Olympic-sized swimming pool, athletic tracks, and indoor stadiums.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Events & Timeline Section -->
+    <section id="events" class="section events-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Academic Timeline & Events</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">May 15, 2026</div>
+                    <div class="timeline-content">
+                        <h3>Even Semester Exams Begin</h3>
+                        <p>End-semester examinations for all UG and PG courses will commence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">June 10, 2026</div>
+                    <div class="timeline-content">
+                        <h3>Summer Vacation Starts</h3>
+                        <p>University closes for summer break. Library remains open for research scholars.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">July 01, 2026</div>
+                    <div class="timeline-content">
+                        <h3>Admission Counseling</h3>
+                        <p>First round of counseling for B.Tech and MBA admissions.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">August 05, 2026</div>
+                    <div class="timeline-content">
+                        <h3>Orientation Day</h3>
+                        <p>Welcome session for all newly admitted students of the 2026-27 batch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Student Services -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <h2 class="section-title">Student Services</h2>
+            <div class="grid-4">
+                <div class="service-card">
+                    <div class="icon-circle"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Scholarships</h3>
+                    <p>Merit and means-based financial assistance details.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-circle"><i class="fas fa-bed"></i></div>
+                    <h3>Hostel Info</h3>
+                    <p>Accommodation rules, fees, and application forms.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-circle"><i class="fas fa-bus"></i></div>
+                    <h3>Transport</h3>
+                    <p>Bus routes, schedules, and pass generation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-circle"><i class="fas fa-laptop-code"></i></div>
+                    <h3>IT Helpdesk</h3>
+                    <p>Wi-Fi access, student email, and technical support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Help/FAQ Section -->
+    <section id="faq" class="section faq-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">What is the admission procedure for B.Tech? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Admission to B.Tech is based on JEE Main scores followed by centralized state counseling. You need to apply online through our admission portal when it opens.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Are hostel accommodations guaranteed? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Hostels are allotted on a first-come, first-served basis and distance from the hometown. We recommend applying as soon as your admission is confirmed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How can I apply for transcript certificates? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>You can apply for transcripts through the Student Portal online or visit the examination branch offline with required fee receipts.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Is the campus Wi-Fi free for students? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Yes, the entire campus is Wi-Fi enabled. Students receive their unique login credentials upon enrollment from the IT department.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3 class="footer-logo">GNDU</h3>
+                    <p>Established by the State Legislature Act No. 21 of 1969. NAAC Accredited 'A++' Grade.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#admission">Admissions</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#notices">Notices</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#campus">Library</a></li>
+                        <li><a href="#services">Scholarships</a></li>
+                        <li><a href="#events">Academic Calendar</a></li>
+                        <li><a href="#faq">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Grand Trunk Road, Amritsar, Punjab</p>
+                    <p><i class="fas fa-phone"></i> +91-183-2258802</p>
+                    <p><i class="fas fa-envelope"></i> helpdesk@gndu.ac.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Guru Nanak Dev University. Simulated for Educational Purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
